@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EduDesk IT Pro | مركز التشخيص الذكي وتذاكر الدعم الفني</title>
+  <title>EduDesk IT Pro | Smart Classroom Diagnostics & Ticketing Hub</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900 flex flex-col min-h-screen">
 
   <!-- Top Command Header -->
   <header class="sticky top-0 z-40 bg-navy text-white border-b border-slate-800 shadow-md">
@@ -86,7 +86,7 @@
             <span class="font-bold text-base sm:text-lg tracking-tight" data-i18n="appTitle">EduDesk IT Pro</span>
             <span class="hidden sm:inline-block text-[11px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30 font-medium" data-i18n="appBadge">Command Center</span>
           </div>
-          <p class="text-[11px] text-slate-400 hidden sm:block" data-i18n="appSubtitle">نظام تشخيص أعطال الفصول الذكية وإدارة تذاكر الدعم الفني</p>
+          <p class="text-[11px] text-slate-400 hidden sm:block" data-i18n="appSubtitle">Smart Classroom Diagnostics & IT Support Ticketing Hub</p>
         </div>
       </div>
 
@@ -97,7 +97,7 @@
             type="text"
             id="global-search"
             oninput="handleGlobalSearch(this.value)"
-            placeholder="ابحث عن عطل (مثال: Yealink, OPS, Factory Reset, بلوك, طابعة...)"
+            placeholder="Search any issue (e.g., Yealink, OPS, Factory Reset, Blocked, Printer...)"
             class="w-full bg-slate-800/90 text-white placeholder-slate-400 text-xs rounded-xl py-2.5 px-4 border border-slate-700 focus:outline-none focus:border-blue-400"
           />
         </div>
@@ -105,10 +105,10 @@
 
       <div class="flex items-center gap-2.5">
         <button onclick="toggleLanguage()" id="lang-btn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold border border-slate-700 transition-colors">
-          English
+          العربية
         </button>
         <a href="#ticketing-hub" class="px-3.5 py-2 rounded-xl bg-primary hover:bg-primaryDark text-white text-xs font-semibold transition-colors flex items-center gap-1.5 shadow-sm">
-          <span data-i18n="navTicketsBtn">التذاكر</span>
+          <span data-i18n="navTicketsBtn">Tickets</span>
           <span id="header-open-count" class="px-1.5 py-0.2 rounded-full bg-white text-primary font-bold text-[11px]">0</span>
         </a>
       </div>
@@ -121,40 +121,40 @@
       type="text"
       id="mobile-search"
       oninput="handleGlobalSearch(this.value)"
-      placeholder="ابحث عن عطل أو حل سريع..."
+      placeholder="Search any issue (e.g., Yealink, OPS, Factory Reset, Blocked, Printer...)"
       class="w-full bg-slate-800 text-white placeholder-slate-400 text-xs rounded-xl py-2.5 px-3.5 border border-slate-700 focus:outline-none focus:border-blue-400"
     />
   </div>
 
   <!-- Main Workspace -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8 flex-1 w-full">
 
     <!-- Top KPI / Status Bar -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
       <div class="bg-panel rounded-2xl p-4 border border-borderLine shadow-2xs flex items-center justify-between">
         <div>
-          <span class="text-xs text-slateText block" data-i18n="kpiCategories">الأقسام التقنية</span>
+          <span class="text-xs text-slateText block" data-i18n="kpiCategories">Tech Categories</span>
           <span class="text-2xl font-bold text-navy mt-0.5 block">7</span>
         </div>
         <div class="w-10 h-10 rounded-xl bg-primarySoft text-primary flex items-center justify-center font-bold text-sm">IT</div>
       </div>
       <div class="bg-panel rounded-2xl p-4 border border-borderLine shadow-2xs flex items-center justify-between">
         <div>
-          <span class="text-xs text-slateText block" data-i18n="kpiScenarios">حالات الأعطال المغطاة</span>
+          <span class="text-xs text-slateText block" data-i18n="kpiScenarios">Troubleshooting Cases</span>
           <span class="text-2xl font-bold text-navy mt-0.5 block" id="kpi-total-cases">22</span>
         </div>
         <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">+20</div>
       </div>
       <div class="bg-panel rounded-2xl p-4 border border-borderLine shadow-2xs flex items-center justify-between">
         <div>
-          <span class="text-xs text-slateText block" data-i18n="kpiSelfFixed">تم حلها ذاتياً</span>
+          <span class="text-xs text-slateText block" data-i18n="kpiSelfFixed">Self-Resolved</span>
           <span class="text-2xl font-bold text-emeraldBrand mt-0.5 block" id="kpi-self-fixed">19</span>
         </div>
         <div class="w-10 h-10 rounded-xl bg-emeraldSoft text-emeraldBrand flex items-center justify-center font-bold text-sm">✓</div>
       </div>
       <div class="bg-panel rounded-2xl p-4 border border-borderLine shadow-2xs flex items-center justify-between">
         <div>
-          <span class="text-xs text-slateText block" data-i18n="kpiOpenTickets">تذاكر مفتوحة (Admin)</span>
+          <span class="text-xs text-slateText block" data-i18n="kpiOpenTickets">Open Tickets (Admin)</span>
           <span class="text-2xl font-bold text-amberBrand mt-0.5 block" id="kpi-open-tickets">0</span>
         </div>
         <div class="w-10 h-10 rounded-xl bg-amberSoft text-amberBrand flex items-center justify-center font-bold text-sm">!</div>
@@ -164,20 +164,20 @@
     <!-- Search Results Banner (Visible only when searching) -->
     <section id="search-results-panel" class="hidden bg-panel rounded-3xl border-2 border-primary p-5 sm:p-6 shadow-md">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-base sm:text-lg font-bold text-navy" id="search-results-heading">نتائج البحث الفوري</h2>
-        <button onclick="clearSearch()" class="text-xs font-semibold text-primary hover:underline" data-i18n="clearSearch">إغلاق البحث</button>
+        <h2 class="text-base sm:text-lg font-bold text-navy" id="search-results-heading">Search Matches</h2>
+        <button onclick="clearSearch()" class="text-xs font-semibold text-primary hover:underline" data-i18n="clearSearch">Close Search</button>
       </div>
       <div id="search-results-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
     </section>
 
     <!-- Interactive Command Center: Sidebar Categories + Active Troubleshooter -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <section id="diagnostics-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
       <!-- Left/Start Navigation Rail: 7 Technical Categories -->
       <aside class="lg:col-span-4 space-y-2.5">
         <div class="px-1 flex items-center justify-between">
-          <h2 class="text-sm font-bold text-navy uppercase tracking-wide" data-i18n="sidebarTitle">1. اختر الجهاز أو النظام المتعطل</h2>
-          <span class="text-xs text-slateText" data-i18n="sidebarHint">7 أنظمة</span>
+          <h2 class="text-sm font-bold text-navy uppercase tracking-wide" data-i18n="sidebarTitle">1. Select Affected Device or System</h2>
+          <span class="text-xs text-slateText" data-i18n="sidebarHint">7 Systems</span>
         </div>
         <div id="category-rail" class="space-y-2">
           <!-- Rendered dynamically -->
@@ -197,7 +197,7 @@
 
           <!-- Sub-issue Pills Selector -->
           <div class="mt-5 pt-4 border-t border-slate-800">
-            <span class="text-[11px] font-semibold text-slate-400 block mb-2.5" data-i18n="selectCaseLabel">2. حدد المشكلة الدقيقة التي تظهر لك:</span>
+            <span class="text-[11px] font-semibold text-slate-400 block mb-2.5" data-i18n="selectCaseLabel">2. Select the exact symptom you are experiencing:</span>
             <div id="subissue-pills" class="flex flex-wrap gap-2">
               <!-- Pills rendered by JS -->
             </div>
@@ -228,7 +228,7 @@
               IT
             </div>
             <div class="text-xs leading-relaxed text-slate-700">
-              <strong class="text-navy block mb-0.5" data-i18n="adminTipTitle">ملاحظة فنية من قسم الـ IT:</strong>
+              <strong class="text-navy block mb-0.5" data-i18n="adminTipTitle">IT Admin Technical Note:</strong>
               <span id="active-case-tip"></span>
             </div>
           </div>
@@ -237,11 +237,11 @@
           <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button onclick="confirmSelfFix()" class="py-3.5 px-4 rounded-2xl bg-emeraldBrand hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 shadow-xs">
               <span>✓</span>
-              <span data-i18n="btnFixed">تم حل المشكلة بنجاح</span>
+              <span data-i18n="btnFixed">Issue Resolved Successfully</span>
             </button>
             <button onclick="escalateToForm()" class="py-3.5 px-4 rounded-2xl bg-navy hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 shadow-xs">
               <span>!</span>
-              <span data-i18n="btnNeedTicket">لم تُحل — إرسال تذكرة للـ IT Admin</span>
+              <span data-i18n="btnNeedTicket">Still Broken — Send Ticket to IT Admin</span>
             </button>
           </div>
         </div>
@@ -249,69 +249,69 @@
     </section>
 
     <!-- Ticketing System: Frontend Submission + Admin Backend Queue -->
-    <section id="ticketing-hub" class="pt-4 pb-12">
+    <section id="ticketing-hub" class="pt-4 pb-8">
       <div class="mb-5">
-        <span class="text-xs font-bold text-primary uppercase tracking-wider" data-i18n="ticketSectionTag">نظام البلاغات والصيانة</span>
-        <h2 class="text-xl sm:text-2xl font-bold text-navy" data-i18n="ticketSectionTitle">إرسال تذكرة دعم فني ومتابعة لوحة تحكم الـ IT Admin</h2>
+        <span class="text-xs font-bold text-primary uppercase tracking-wider" data-i18n="ticketSectionTag">Maintenance & Escalation</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-navy" data-i18n="ticketSectionTitle">Submit Support Ticket & Monitor IT Admin Queue</h2>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <!-- Teacher Ticket Form -->
         <div class="lg:col-span-5 bg-panel rounded-3xl border border-borderLine p-6 shadow-xs">
           <div class="flex items-center justify-between pb-4 mb-4 border-b border-borderLine">
-            <h3 class="font-bold text-base text-navy" data-i18n="formHeader">فتح تذكرة جديدة (واجهة المعلم)</h3>
-            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-primarySoft text-primary" data-i18n="autoFilledBadge">مرتبط بالتشخيص</span>
+            <h3 class="font-bold text-base text-navy" data-i18n="formHeader">Open Support Ticket (Teacher View)</h3>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-primarySoft text-primary" data-i18n="autoFilledBadge">Synced with Diagnostics</span>
           </div>
 
           <form onsubmit="createNewTicket(event)" class="space-y-3.5">
             <div>
-              <label class="block text-xs font-semibold text-navy mb-1" data-i18n="lblName">اسم المعلم / المعلمة *</label>
-              <input type="text" id="t-name" required placeholder="مثال: أ. محمد العتيبي" class="w-full px-3.5 py-2.5 rounded-xl border border-borderLine bg-canvas/50 focus:bg-white focus:outline-none focus:border-primary text-sm" />
+              <label class="block text-xs font-semibold text-navy mb-1" data-i18n="lblName">Teacher Name *</label>
+              <input type="text" id="t-name" required placeholder="e.g., Sarah Al-Mansoor" class="w-full px-3.5 py-2.5 rounded-xl border border-borderLine bg-canvas/50 focus:bg-white focus:outline-none focus:border-primary text-sm" />
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-navy mb-1" data-i18n="lblRoom">رقم الغرفة (Room) *</label>
+                <label class="block text-xs font-semibold text-navy mb-1" data-i18n="lblRoom">Room Number *</label>
                 <input type="text" id="t-room" required placeholder="Room 105" class="w-full px-3.5 py-2.5 rounded-xl border border-borderLine bg-canvas/50 focus:bg-white focus:outline-none focus:border-primary text-sm" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-navy mb-1" data-i18n="lblClass">اسم الصف / الشعبة *</label>
+                <label class="block text-xs font-semibold text-navy mb-1" data-i18n="lblClass">Class / Section *</label>
                 <input type="text" id="t-class" required placeholder="Grade 7-A" class="w-full px-3.5 py-2.5 rounded-xl border border-borderLine bg-canvas/50 focus:bg-white focus:outline-none focus:border-primary text-sm" />
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-navy mb-1" data-i18n="lblCat">القسم التقني</label>
+                <label class="block text-xs font-semibold text-navy mb-1" data-i18n="lblCat">Technical Category</label>
                 <select id="t-cat" onchange="syncFormCaseInput()" class="w-full px-3 py-2.5 rounded-xl border border-borderLine bg-canvas/50 focus:bg-white focus:outline-none focus:border-primary text-sm"></select>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-navy mb-1" data-i18n="lblUrgency">الأولوية</label>
+                <label class="block text-xs font-semibold text-navy mb-1" data-i18n="lblUrgency">Priority</label>
                 <select id="t-priority" class="w-full px-3 py-2.5 rounded-xl border border-borderLine bg-canvas/50 focus:bg-white focus:outline-none focus:border-primary text-sm">
-                  <option value="high" data-i18n="urgHigh">عاجل (حصة حالية)</option>
-                  <option value="medium" selected data-i18n="urgMed">متوسط</option>
-                  <option value="low" data-i18n="urgLow">عادي</option>
+                  <option value="high" data-i18n="urgHigh">Urgent (Class in Session)</option>
+                  <option value="medium" selected data-i18n="urgMed">Medium</option>
+                  <option value="low" data-i18n="urgLow">Low</option>
                 </select>
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-navy mb-1" data-i18n="lblIssue">المشكلة المحددة *</label>
+              <label class="block text-xs font-semibold text-navy mb-1" data-i18n="lblIssue">Specific Issue *</label>
               <input type="text" id="t-issue" required class="w-full px-3.5 py-2.5 rounded-xl border border-borderLine bg-canvas/50 focus:bg-white focus:outline-none focus:border-primary text-sm" />
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-navy mb-1" data-i18n="lblDetails">ملاحظات إضافية أو رقم تحويلة الهاتف / اسم المستخدم</label>
-              <textarea id="t-notes" rows="2" placeholder="اكتب أي تفاصيل تساعد فني الـ IT..." class="w-full px-3.5 py-2 rounded-xl border border-borderLine bg-canvas/50 focus:bg-white focus:outline-none focus:border-primary text-sm"></textarea>
+              <label class="block text-xs font-semibold text-navy mb-1" data-i18n="lblDetails">Additional Notes (Extension #, Username, or Error Code)</label>
+              <textarea id="t-notes" rows="2" placeholder="Add helpful details for IT support..." class="w-full px-3.5 py-2 rounded-xl border border-borderLine bg-canvas/50 focus:bg-white focus:outline-none focus:border-primary text-sm"></textarea>
             </div>
 
             <div class="p-3 rounded-xl bg-slate-50 border border-borderLine flex items-center justify-between text-xs">
-              <span class="text-slateText" data-i18n="stepsTestedLabel">الخطوات التي تم فحصها:</span>
+              <span class="text-slateText" data-i18n="stepsTestedLabel">Steps verified before escalation:</span>
               <span id="form-steps-status" class="font-bold text-primary">0 / 0</span>
             </div>
 
             <button type="submit" class="w-full py-3 px-4 rounded-xl bg-primary hover:bg-primaryDark text-white font-semibold text-sm transition-colors shadow-xs" data-i18n="submitBtn">
-              إرسال التذكرة إلى IT Admin
+              Dispatch Ticket to IT Admin
             </button>
           </form>
         </div>
@@ -321,16 +321,16 @@
           <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-borderLine">
             <div>
               <div class="flex items-center gap-2">
-                <h3 class="font-bold text-base text-navy" data-i18n="adminPanelTitle">لوحة تحكم الـ IT Admin (Ticket Queue)</h3>
+                <h3 class="font-bold text-base text-navy" data-i18n="adminPanelTitle">IT Admin Ticket Queue</h3>
                 <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emeraldSoft text-emeraldBrand border border-emerald-200">Live Storage</span>
               </div>
-              <p class="text-xs text-slateText mt-0.5" data-i18n="adminPanelSub">إدارة البلاغات الواردة وتحديث حالتها فور الإصلاح</p>
+              <p class="text-xs text-slateText mt-0.5" data-i18n="adminPanelSub">Manage incoming classroom tickets and update resolution status</p>
             </div>
 
             <div class="flex items-center gap-1 bg-canvas p-1 rounded-xl border border-borderLine">
-              <button onclick="filterTickets('all')" id="flt-all" class="px-3 py-1 rounded-lg text-xs font-semibold bg-white text-navy shadow-2xs" data-i18n="fltAll">الكل</button>
-              <button onclick="filterTickets('open')" id="flt-open" class="px-3 py-1 rounded-lg text-xs font-semibold text-slateText" data-i18n="fltOpen">مفتوحة</button>
-              <button onclick="filterTickets('resolved')" id="flt-resolved" class="px-3 py-1 rounded-lg text-xs font-semibold text-slateText" data-i18n="fltResolved">مغلقة</button>
+              <button onclick="filterTickets('all')" id="flt-all" class="px-3 py-1 rounded-lg text-xs font-semibold bg-white text-navy shadow-2xs" data-i18n="fltAll">All</button>
+              <button onclick="filterTickets('open')" id="flt-open" class="px-3 py-1 rounded-lg text-xs font-semibold text-slateText" data-i18n="fltOpen">Open</button>
+              <button onclick="filterTickets('resolved')" id="flt-resolved" class="px-3 py-1 rounded-lg text-xs font-semibold text-slateText" data-i18n="fltResolved">Resolved</button>
             </div>
           </div>
 
@@ -342,6 +342,35 @@
     </section>
   </main>
 
+  <!-- Clean Institutional Footer (No Personal Name) -->
+  <footer class="bg-navy text-slate-300 border-t border-slate-800 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-lg bg-primary text-white text-xs font-bold flex items-center justify-center">IT</span>
+          <span class="font-bold text-sm text-white" data-i18n="footerTitle">EduDesk IT Pro — Smart Classroom Support Portal</span>
+        </div>
+        <p class="text-xs text-slate-400 max-w-xl leading-relaxed" data-i18n="footerDesc">
+          Self-service classroom diagnostics and ticket escalation workflow for Smart Boards (Android & OPS), Yealink VoIP phones, printers, networks, displays, and account access.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 text-xs font-medium">
+        <a href="#diagnostics-section" class="hover:text-white transition-colors" data-i18n="footerLinkDiag">Diagnostics</a>
+        <span class="text-slate-600">•</span>
+        <a href="#ticketing-hub" class="hover:text-white transition-colors" data-i18n="footerLinkQueue">Ticket Queue</a>
+        <span class="text-slate-600">•</span>
+        <a href="#" class="hover:text-white transition-colors" data-i18n="footerLinkTop">Back to Top ↑</a>
+      </div>
+    </div>
+    <div class="border-t border-slate-800/80 bg-slate-950/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+        <span data-i18n="footerNotice">Browser LocalStorage persistence enabled for demo ticket queue.</span>
+        <span data-i18n="footerStatus">System Status: Operational</span>
+      </div>
+    </div>
+  </footer>
+
   <!-- Toast Alert -->
   <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-3 rounded-2xl bg-navy text-white text-xs sm:text-sm font-medium shadow-xl border border-slate-700">
     <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -349,7 +378,7 @@
   </div>
 
   <script>
-    let lang = 'ar';
+    let lang = 'en';
     let activeCatId = 'smartboard';
     let activeCaseIdx = 0;
     let stepChecks = {};
@@ -402,7 +431,14 @@
         noTicketsMsg: 'لا توجد تذاكر مطابقة للفلتر الحالي.',
         toastFixed: 'ممتاز! تم تسجيل الحل الذاتي وتحديث الإحصائيات.',
         toastTicketSent: 'تم إرسال التذكرة بنجاح إلى قائمة الـ IT Admin!',
-        toastStatusChanged: 'تم تحديث حالة التذكرة.'
+        toastStatusChanged: 'تم تحديث حالة التذكرة.',
+        footerTitle: 'EduDesk IT Pro — بوابة الدعم الفني للفصول الذكية',
+        footerDesc: 'منصة تشخيص ذاتي ونظام تذاكر لدعم السمارت بورد (Android و OPS)، هواتف Yealink، الطابعات، الشبكة، الشاشات، والحسابات.',
+        footerLinkDiag: 'التشخيص السريع',
+        footerLinkQueue: 'سجل التذاكر',
+        footerLinkTop: 'العودة للأعلى ↑',
+        footerNotice: 'يتم حفظ بيانات التذاكر محلياً في المتصفح (LocalStorage) لأغراض العرض والتجربة.',
+        footerStatus: 'حالة النظام: نشط'
       },
       en: {
         appTitle: 'EduDesk IT Pro',
@@ -449,7 +485,14 @@
         noTicketsMsg: 'No tickets match the selected filter.',
         toastFixed: 'Great! Self-resolution recorded in dashboard metrics.',
         toastTicketSent: 'Ticket dispatched to the IT Admin queue!',
-        toastStatusChanged: 'Ticket status updated.'
+        toastStatusChanged: 'Ticket status updated.',
+        footerTitle: 'EduDesk IT Pro — Smart Classroom Support Portal',
+        footerDesc: 'Self-service classroom diagnostics and ticket escalation workflow for Smart Boards (Android & OPS), Yealink VoIP phones, printers, networks, displays, and account access.',
+        footerLinkDiag: 'Diagnostics',
+        footerLinkQueue: 'Ticket Queue',
+        footerLinkTop: 'Back to Top ↑',
+        footerNotice: 'Browser LocalStorage persistence enabled for demo ticket queue.',
+        footerStatus: 'System Status: Operational'
       }
     };
 
@@ -1021,39 +1064,39 @@
     const initialTickets = [
       {
         id: 'TKT-2084',
-        teacher: 'أ. نورة القحطاني',
+        teacher: 'Noura Al-Qahtani',
         room: 'Room 104',
         className: 'Grade 6-A',
         catId: 'yealink',
-        issue: 'شاشة هاتف Yealink مطفأة بالكامل (لا يعمل)',
+        issue: 'Yealink phone screen is completely blank / dead',
         priority: 'high',
-        notes: 'تحويلة 412 - تم فحص سلك Internet ولا يزال الهاتف لا يعمل.',
+        notes: 'Ext 412 - Checked Internet port cable; display remains off.',
         stepsDone: '3 / 3',
         status: 'open',
         time: '08:20 AM'
       },
       {
         id: 'TKT-2083',
-        teacher: 'أ. خالد السبيعي',
+        teacher: 'Khaled Al-Subaie',
         room: 'Room 209',
         className: 'Grade 10-B',
         catId: 'account',
-        issue: 'الحساب مقفل / بلوك (Account Blocked or Locked Out)',
+        issue: 'Account is Blocked / Locked Out',
         priority: 'high',
-        notes: 'اسم المستخدم k.alsubaie - أحتاج فك القفل بسرعة لبدء الاختبار.',
+        notes: 'User k.alsubaie - Need immediate unlock for upcoming exam.',
         stepsDone: '2 / 3',
         status: 'open',
         time: '08:05 AM'
       },
       {
         id: 'TKT-2082',
-        teacher: 'أ. سارة الشهري',
+        teacher: 'Sara Al-Shehri',
         room: 'Room 112',
         className: 'Grade 4-C',
         catId: 'smartboard',
-        issue: 'خيار الـ PC لا يعمل أو شاشة سوداء (مشكلة OPS)',
+        issue: 'PC Mode broken / black screen (OPS Module)',
         priority: 'medium',
-        notes: 'تم تشغيل الـ OPS وعمل Restart وعاد للعمل بعد ضبط Source.',
+        notes: 'Powered OPS unit on and switched Source to PC/OPS.',
         stepsDone: '4 / 4',
         status: 'resolved',
         time: '07:40 AM'
@@ -1417,7 +1460,7 @@
       }, 3200);
     }
 
-    // Boot Application
+    // Boot Application in English by default
     applyStaticI18n();
     renderSidebar();
     renderStage();
